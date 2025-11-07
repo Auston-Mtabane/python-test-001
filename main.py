@@ -10,6 +10,22 @@ def draw_square(size:int, filled=False, char="*")-> str:
     Returns:
         str: A string representation of the square.
     """
+    if size == 1:
+        return char
+    if size <= 0:
+        return ""
+    results = ""
+    for i in range(size):
+        if filled or i == 0 or i == size -1:
+            results += char * size
+        else:
+            results += char + " " * (size - 2) + char  
+        results += "\n"    #moving to the next line
+        
+    return results
+
+        
+    
     pass
 
     
@@ -29,6 +45,18 @@ def draw_number_triangle(height:int)->str:
     Returns:
         string : A string representation of the number triangle.
     """
+    
+    results = ""
+    count = 1
+    
+    for i in range(1, height + 1):
+        for r in range(i):
+            results += str(count) +" "   #adding a number and a space
+            count += 1
+        results += "\n"
+        
+    return results
+    
     pass
 
 def factorial(n:int):
@@ -40,6 +68,13 @@ def factorial(n:int):
     n: non-negative integer
     return: n!
     """
+    
+    results = 1
+    for i in range(1, n + 1):
+        results *= i
+        
+    return results
+
     pass
     
 def bar_graph()->str:
@@ -63,9 +98,27 @@ def bar_graph()->str:
     returns:
         str: string of the graph
     """
+    graph = "Class average:\n"
+    
+    f = open("grades.txt", "r")
+    data = f.readlines()
+    f.close()
+    
+    for i in range(len(data)):
+        line = data[i].strip().split(",")
+        total = 0
+        
+        for mark in line:
+            total = total + int(mark)
+        average = total / len(line)
+        
+        stars = "*" * int(average // 10)
+        graph += str(i + 1) + ":" + stars + "\n" 
+    return graph
+   
     pass
 
-
+import math
 def pascals_triangle(rows:int)->list[int]:
     """ p(n, k) = n! / (k! * (n-k)!)
     
@@ -88,6 +141,15 @@ def pascals_triangle(rows:int)->list[int]:
         returns [1, 5, 10, 10, 5, 1]
         using 'p(n, k) = n! / (k! * (n-k)!)'
     """
+    if rows < 0:
+        return []
+    
+    result = []
+    for k in range(rows + 1):
+        value = math.comb(rows, k) 
+        result.append(value)
+    return result
+
     pass
 
 
