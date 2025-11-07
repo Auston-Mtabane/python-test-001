@@ -10,9 +10,20 @@ def draw_square(size:int, filled=False, char="*")-> str:
     Returns:
         str: A string representation of the square.
     """
-    pass
-
-    
+    square='' 
+    for i in range(size) :
+        for j in range(size) :
+            if filled:
+                square += char
+            else:
+                if i == 0 or i == size - 1:
+                    square += char
+                elif j == 0 or j == size - 1:
+                    square += char
+                else:
+                    square += ' ' 
+        square +='\n'
+    return sqaure
 def draw_number_triangle(height:int)->str:
     """
     This function draws a triangle of numbers with the given height.
@@ -29,7 +40,13 @@ def draw_number_triangle(height:int)->str:
     Returns:
         string : A string representation of the number triangle.
     """
-    pass
+    triangle ='' 
+    for i in range(height) :
+        for j in range(1,i+1) :
+            triangle += str(j)
+        triangle +='\n' 
+    return triangle 
+        
 
 def factorial(n:int):
     """
@@ -40,7 +57,9 @@ def factorial(n:int):
     n: non-negative integer
     return: n!
     """
-    pass
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n-1)
     
 def bar_graph()->str:
     """
@@ -63,7 +82,14 @@ def bar_graph()->str:
     returns:
         str: string of the graph
     """
-    pass
+    bar ='' 
+    with open('grades.txt','r') as f:
+        for idx, line in enumerate(f, 1):
+            grades = line.split(',')
+            grades = [int(i.strip()) for i in grades] 
+            avg = sum(grades) /len(grades) 
+            bar +=f"{idx}: {'*' *avg}\n"
+        return bar
 
 
 def pascals_triangle(rows:int)->list[int]:
@@ -88,7 +114,13 @@ def pascals_triangle(rows:int)->list[int]:
         returns [1, 5, 10, 10, 5, 1]
         using 'p(n, k) = n! / (k! * (n-k)!)'
     """
-    pass
+    pascal =[] 
+    for i in range(rows) :
+        triangle=[] 
+        for j in range(i+1):
+            triangle.append(int(factorial(i)/(factorial(j) *factorial(i-j))))
+        Pascal.append(triangle)
+    return pascal[rows+1]
 
 
     
