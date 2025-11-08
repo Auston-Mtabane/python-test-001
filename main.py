@@ -10,7 +10,15 @@ def draw_square(size:int, filled=False, char="*")-> str:
     Returns:
         str: A string representation of the square.
     """
-    pass
+   
+    for i in range(size):
+        chars = ['#', '*', '+', '@', '%']
+        if i == 0 or i == size - 1:
+            if char in chars:
+                return char * size + "\n"
+        else:
+            return char + " " * (size - 2) + char + "\n"       
+
 
     
 def draw_number_triangle(height:int)->str:
@@ -29,7 +37,17 @@ def draw_number_triangle(height:int)->str:
     Returns:
         string : A string representation of the number triangle.
     """
-    pass
+    count = 1
+    for i in range(1, height + 1):
+        for _ in range(i):
+            print(i, end= "")
+        print()
+            
+   
+
+
+
+    
 
 def factorial(n:int):
     """
@@ -40,7 +58,16 @@ def factorial(n:int):
     n: non-negative integer
     return: n!
     """
-    pass
+    count = 1
+    if n < 0:
+            raise ValueError
+    for i in range(1, n + 1):
+        count *= i
+        if n == 0 or n == 1:
+            return 1
+       
+
+    return count
     
 def bar_graph()->str:
     """
@@ -100,11 +127,11 @@ def main():
         
     print()
     print(draw_number_triangle(6))
-    print(factorial(5))
-    print()
-    print(pascals_triangle(5))
-    print(bar_graph())
-    print()
+    print(factorial(-1))
+    # print()
+    # print(pascals_triangle(5))
+    # print(bar_graph())
+    # print()
  
     
 if __name__ == "__main__":
