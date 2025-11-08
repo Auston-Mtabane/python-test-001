@@ -10,9 +10,18 @@ def draw_square(size:int, filled=False, char="*")-> str:
     Returns:
         str: A string representation of the square.
     """
-    pass
+    square = []
 
-    
+    for i in range(size):
+        if filled or i ==0 or i == size -1 :
+            row = size * char
+        else:
+            spaces = size - 2
+            row = char + " " * spaces + char
+        square.append(row)
+
+    return "\n".join(square) + "\n"
+  
 def draw_number_triangle(height:int)->str:
     """
     This function draws a triangle of numbers with the given height.
@@ -29,7 +38,18 @@ def draw_number_triangle(height:int)->str:
     Returns:
         string : A string representation of the number triangle.
     """
-    pass
+    triangle = []
+    number = 1
+    for i in range(height):
+        digits = []
+        for j in range(i):
+            digits.append(str(number + j) + " ")
+
+        row = "".join(digits)
+        triangle.append(row)
+        number += i
+
+    return "\n".join(triangle) + "\n"
 
 def factorial(n:int):
     """
@@ -40,7 +60,10 @@ def factorial(n:int):
     n: non-negative integer
     return: n!
     """
-    pass
+    product = 1
+    for i in range(1, n+1):
+        product *= i
+    return product
     
 def bar_graph()->str:
     """
@@ -63,7 +86,20 @@ def bar_graph()->str:
     returns:
         str: string of the graph
     """
-    pass
+    classes = 1
+    graph = "Class averages:\n"
+    with open ("grades.txt", "r") as file:
+
+        for line in file:
+            line= line.replace(",", " ")
+            marks = [int(mark) for mark in line.split()]
+            average = sum(marks) / len(marks)
+            star = int(average / 10) * "*"
+            
+            graph += f"{classes}: {star}\n"
+            classes += 1
+
+    return graph
 
 
 def pascals_triangle(rows:int)->list[int]:
@@ -89,9 +125,12 @@ def pascals_triangle(rows:int)->list[int]:
         using 'p(n, k) = n! / (k! * (n-k)!)'
     """
     pass
+    # triangle = []
+    #row1 = 1
+    #build row using prev, start at 1, end at 1, sum of 2 number above
+    #add row to triangle
+    #return last row as string
 
-
-    
     
 def main():
     chars = ['#', '*', '+', '@', '%']
